@@ -52,7 +52,7 @@ A modern, responsive portfolio website built with React, Vite, and Tailwind CSS.
    yarn dev
    ```
 
-4. Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
+4. Open [http://localhost:5173](http://localhost:8080) to view it in your browser.
 
 ## 🏗️ Building for Production
 
