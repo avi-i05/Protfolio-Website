@@ -1,6 +1,6 @@
 # Avi Sharma - Portfolio Website
 
-![Portfolio Screenshot](public/placeholder.svg) <!-- Replace with an actual screenshot -->
+![Portfolio Screenshot](public/image.png)
 
 A modern, responsive portfolio website built with React, Vite, and Tailwind CSS. This portfolio showcases my projects, skills, and experience in an interactive and visually appealing way.
 
