@@ -57,7 +57,9 @@ export function Resume() {
                 <p className="text-text-secondary">
                   Get the complete overview of my experience, skills, and education.
                 </p>
-                <Button className="btn-minimal w-full">
+                <Button 
+                className="btn-minimal w-full"
+                onClick={() => window.open('/Avi_Sharma_Resume.pdf', '_blank')}>
                   <Download className="mr-2 h-4 w-4" />
                   Download PDF
                 </Button>
@@ -109,9 +111,12 @@ export function Resume() {
                         <h4 className="text-text-primary font-semibold text-lg">
                           {achievement.title}
                         </h4>
-                        <Badge variant="secondary" className="text-xs w-fit bg-muted">
-                          {achievement.year}
-                        </Badge>
+                        <span
+                      key={achievement}
+                      className="px-3 py-1 bg-muted text-text-secondary text-sm rounded-full"
+                    >
+                                {achievement.year}
+                              </span>
                       </div>
                       <p className="text-primary font-medium">
                         {achievement.organization}

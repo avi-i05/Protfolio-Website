@@ -2,7 +2,57 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useEffect, useRef, useState } from "react";
 import { Code, Database, Cloud, Smartphone, Server, Palette, Globe, Zap } from "lucide-react";
-
+import LogoLoop from './LogoLoop';
+import { 
+  SiReact, 
+  SiNextdotjs, 
+  SiTypescript, 
+  SiTailwindcss, 
+  SiNodedotjs, 
+  SiExpress, 
+  SiMongodb, 
+  SiPostgresql, 
+  SiGit, 
+  SiGithub, 
+  SiDocker, 
+  SiAwsamplify, 
+  SiFirebase, 
+  SiGraphql, 
+  SiRedux,
+  SiJavascript,
+  SiHtml5,
+  SiCss3,
+  SiPython,
+  SiDjango,
+  SiFlutter,
+  SiAndroid,
+  SiIos,
+  SiFigma,
+  SiAdobexd,
+  SiSass,
+  SiBootstrap,
+  SiMui,
+  SiJest,
+  SiTestinglibrary,
+  SiWebpack,
+  SiBabel,
+  SiEslint,
+  SiPrettier,
+  SiVercel,
+  SiNetlify,
+  SiHeroku,
+  SiNpm,
+  SiYarn,
+  SiPnpm,
+  SiLinux,
+  
+  SiApple,
+ 
+  SiJira,
+  SiTrello,
+  SiSlack,
+  SiDiscord
+} from 'react-icons/si';
 const skillCategories = [
   {
     title: "Frontend Development",
@@ -16,7 +66,7 @@ const skillCategories = [
     ]
   },
   {
-    title: "Backend Development", 
+    title: "Backend Development",
     icon: <Server className="w-6 h-6" />,
     color: "from-green-500 to-emerald-500",
     skills: [
@@ -29,7 +79,7 @@ const skillCategories = [
   {
     title: "Database & Cloud",
     icon: <Database className="w-6 h-6" />,
-    color: "from-purple-500 to-pink-500", 
+    color: "from-purple-500 to-pink-500",
     skills: [
       { name: "PostgreSQL", level: 85, years: "3+" },
       { name: "MongoDB", level: 80, years: "2+" },
@@ -51,10 +101,84 @@ const skillCategories = [
 ];
 
 const achievements = [
-  { number: "50+", label: "Projects Completed" },
-  { number: "4+", label: "Years Experience" },
+  { number: "25+", label: "Projects Completed" },
   { number: "15+", label: "Technologies Mastered" },
-  { number: "100%", label: "Client Satisfaction" }
+  { number: "100%", label: "Client Satisfaction" },
+  { number: "1", label: "Live Real World Application" }
+];
+const techLogos = [
+  // Frontend
+  { node: <SiHtml5 size={24} color="#E34F26" />, title: "HTML5", href: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+  { node: <SiCss3 size={24} color="#1572B6" />, title: "CSS3", href: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+  { node: <SiSass size={24} color="#CC6699" />, title: "Sass", href: "https://sass-lang.com" },
+  { node: <SiBootstrap size={24} color="#7952B3" />, title: "Bootstrap", href: "https://getbootstrap.com" },
+  { node: <SiMui size={24} color="#0081CB" />, title: "Material-UI", href: "https://mui.com" },
+  { node: <SiJavascript size={24} color="#F7DF1E" />, title: "JavaScript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+  { node: <SiTypescript size={24} color="#3178C6" />, title: "TypeScript", href: "https://www.typescriptlang.org" },
+  { node: <SiReact size={24} color="#61DAFB" />, title: "React", href: "https://react.dev" },
+  { node: <SiNextdotjs size={24} color="#000000" />, title: "Next.js", href: "https://nextjs.org" },
+  { node: <SiRedux size={24} color="#764ABC" />, title: "Redux", href: "https://redux.js.org" },
+  { node: <SiTailwindcss size={24} color="#38BDF8" />, title: "Tailwind CSS", href: "https://tailwindcss.com" },
+  
+  // Backend
+  { node: <SiNodedotjs size={24} color="#339933" />, title: "Node.js", href: "https://nodejs.org" },
+  { node: <SiExpress size={24} color="#000000" />, title: "Express", href: "https://expressjs.com" },
+  { node: <SiPython size={24} color="#3776AB" />, title: "Python", href: "https://www.python.org" },
+  { node: <SiDjango size={24} color="#092E20" />, title: "Django", href: "https://www.djangoproject.com" },
+  
+  // Mobile
+  { node: <SiReact size={24} color="#61DAFB" />, title: "React Native", href: "https://reactnative.dev" },
+  { node: <SiFlutter size={24} color="#02569B" />, title: "Flutter", href: "https://flutter.dev" },
+  { node: <SiAndroid size={24} color="#3DDC84" />, title: "Android", href: "https://developer.android.com" },
+  { node: <SiIos size={24} color="#000000" />, title: "iOS", href: "https://developer.apple.com/ios/" },
+  
+  // Databases
+  { node: <SiMongodb size={24} color="#47A248" />, title: "MongoDB", href: "https://www.mongodb.com" },
+  { node: <SiPostgresql size={24} color="#4169E1" />, title: "PostgreSQL", href: "https://www.postgresql.org" },
+  { node: <SiFirebase size={24} color="#FFCA28" />, title: "Firebase", href: "https://firebase.google.com" },
+  
+  // Testing
+  { node: <SiJest size={24} color="#C21325" />, title: "Jest", href: "https://jestjs.io" },
+  { node: <SiTestinglibrary size={24} color="#E33332" />, title: "Testing Library", href: "https://testing-library.com" },
+  
+  // Build Tools
+  { node: <SiWebpack size={24} color="#8DD6F9" />, title: "Webpack", href: "https://webpack.js.org" },
+  { node: <SiBabel size={24} color="#F9DC3E" />, title: "Babel", href: "https://babeljs.io" },
+  
+  // Version Control & CI/CD
+  { node: <SiGit size={24} color="#F05032" />, title: "Git", href: "https://git-scm.com" },
+  { node: <SiGithub size={24} color="#181717" />, title: "GitHub", href: "https://github.com" },
+  { node: <SiDocker size={24} color="#2496ED" />, title: "Docker", href: "https://www.docker.com" },
+  
+  // Cloud & Hosting
+  { node: <SiAwsamplify size={24} color="#FF9900" />, title: "AWS Amplify", href: "https://aws.amazon.com/amplify" },
+  { node: <SiVercel size={24} color="#000000" />, title: "Vercel", href: "https://vercel.com" },
+  { node: <SiNetlify size={24} color="#00C7B7" />, title: "Netlify", href: "https://www.netlify.com" },
+  { node: <SiHeroku size={24} color="#430098" />, title: "Heroku", href: "https://www.heroku.com" },
+  
+  // Package Managers
+  { node: <SiNpm size={24} color="#CB3837" />, title: "npm", href: "https://www.npmjs.com" },
+  { node: <SiYarn size={24} color="#2C8EBB" />, title: "Yarn", href: "https://yarnpkg.com" },
+  { node: <SiPnpm size={24} color="#F69220" />, title: "pnpm", href: "https://pnpm.io" },
+  
+  // Design & Prototyping
+  { node: <SiFigma size={24} color="#F24E1E" />, title: "Figma", href: "https://www.figma.com" },
+  { node: <SiAdobexd size={24} color="#FF26BE" />, title: "Adobe XD", href: "https://www.adobe.com/products/xd.html" },
+  
+  // Code Quality
+  { node: <SiEslint size={24} color="#4B32C3" />, title: "ESLint", href: "https://eslint.org" },
+  { node: <SiPrettier size={24} color="#F7B93E" />, title: "Prettier", href: "https://prettier.io" },
+  
+  // Operating Systems
+  { node: <SiLinux size={24} color="#FCC624" />, title: "Linux", href: "https://www.linux.org" },
+  
+  
+  // Development Tools
+ 
+  { node: <SiJira size={24} color="#0052CC" />, title: "Jira", href: "https://www.atlassian.com/software/jira" },
+  { node: <SiTrello size={24} color="#0052CC" />, title: "Trello", href: "https://trello.com" },
+  { node: <SiSlack size={24} color="#4A154B" />, title: "Slack", href: "https://slack.com" },
+  { node: <SiDiscord size={24} color="#5865F2" />, title: "Discord", href: "https://discord.com" }
 ];
 
 export function Skills() {
@@ -90,6 +214,20 @@ export function Skills() {
             Comprehensive technical expertise across modern development stack with proven track record.
           </p>
         </div>
+        <div style={{ height: '200px', position: 'relative', overflow: 'hidden' }}>
+          <LogoLoop
+            logos={techLogos}
+            speed={50}
+            direction="left"
+            logoHeight={48}
+            gap={40}
+            pauseOnHover
+            scaleOnHover
+            fadeOut
+            fadeOutColor="#ffffff"
+            ariaLabel="Technology partners"
+          />
+        </div>
 
         {/* Achievements Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
@@ -115,11 +253,10 @@ export function Skills() {
         {/* Skills Categories */}
         <div id="skills-section" className="grid md:grid-cols-2 gap-8">
           {skillCategories.map((category, categoryIndex) => (
-            <Card 
+            <Card
               key={category.title}
-              className={`card-elevated transition-all duration-500 hover:scale-105 ${
-                hoveredCategory === categoryIndex ? 'ring-2 ring-primary/20' : ''
-              }`}
+              className={`card-elevated transition-all duration-500 hover:scale-105 ${hoveredCategory === categoryIndex ? 'ring-2 ring-primary/20' : ''
+                }`}
               onMouseEnter={() => setHoveredCategory(categoryIndex)}
               onMouseLeave={() => setHoveredCategory(null)}
               style={{
@@ -143,7 +280,7 @@ export function Skills() {
                         {skill.name}
                       </span>
                       <div className="flex items-center gap-2">
-                                <Badge variant="secondary" className="text-xs">
+                        <Badge variant="secondary" className="text-xs">
                           {skill.years}
                         </Badge>
                         <span className="text-text-secondary text-sm font-mono">
@@ -176,7 +313,7 @@ export function Skills() {
                 <h3 className="heading-sm">Always Learning</h3>
               </div>
               <p className="text-text-secondary max-w-2xl mx-auto">
-                Continuously expanding my skillset with emerging technologies and best practices. 
+                Continuously expanding my skillset with emerging technologies and best practices.
                 Currently exploring AI/ML integration, Web3 development, and advanced cloud architectures.
               </p>
             </CardContent>

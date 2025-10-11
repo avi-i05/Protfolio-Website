@@ -221,22 +221,20 @@ export function Timeline() {
                       <div className="flex flex-wrap gap-1">
                         {item.type === 'education' 
                           ? item.achievements.map((badge) => (
-                              <Badge 
-                                key={badge} 
-                                variant="secondary" 
-                                className="text-xs bg-muted"
-                              >
+                              <span
+                      key={badge}
+                      className="px-3 py-1 bg-muted text-text-secondary text-sm rounded-full"
+                    >
                                 {badge}
-                              </Badge>
+                              </span>
                             ))
                           : item.technologies.map((badge) => (
-                              <Badge 
-                                key={badge} 
-                                variant="secondary" 
-                                className="text-xs bg-muted"
-                              >
+                              <span
+                      key={badge}
+                      className="px-3 py-1 bg-muted text-text-secondary text-sm rounded-full"
+                    >
                                 {badge}
-                              </Badge>
+                              </span>
                             ))
                         }
                       </div>

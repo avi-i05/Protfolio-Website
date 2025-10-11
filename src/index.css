@@ -91,9 +91,7 @@
     width: 6px;
   }
 
-  ::-webkit-scrollbar-track {
-    background-color: hsl(var(--muted));
-  }
+
 
   ::-webkit-scrollbar-thumb {
     background-color: hsl(var(--primary)/30);
@@ -308,5 +306,82 @@
     60% {
       transform: translateY(-4px);
     }
+  }
+
+  /* Custom Cursor Styles */
+  .custom-cursor {
+    position: fixed;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: hsl(var(--primary));
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-radius 0.2s ease;
+    mix-blend-mode: difference;
+    will-change: transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    opacity: 0;
+  }
+
+  /* Light mode specific styles */
+  @media (prefers-color-scheme: light) {
+    .custom-cursor {
+      background-color: hsl(0, 0%, 10%); /* Dark gray for better visibility */
+      mix-blend-mode: normal;
+      opacity: 0.2;
+    }
+    
+    /* Adjust button styles in light mode */
+    .btn-minimal {
+      background-color: hsl(0, 0%, 10%);
+      color: white;
+    }
+    
+    .btn-outline-minimal {
+      border-color: hsl(0, 0%, 20%);
+      color: hsl(0, 0%, 20%);
+    }
+    
+    /* Hover states */
+    .btn-minimal:hover {
+      background-color: hsl(0, 0%, 20%);
+    }
+    
+    .btn-outline-minimal:hover {
+      border-color: hsl(0, 0%, 30%);
+      color: hsl(0, 0%, 30%);
+    }
+  }
+
+  /* Show cursor when active */
+  .custom-cursor.active {
+    opacity: 1;
+  }
+
+  /* Button hover effect */
+  button:hover ~ .custom-cursor,
+  .btn-minimal:hover ~ .custom-cursor,
+  .btn-outline-minimal:hover ~ .custom-cursor {
+    transform: translate(-50%, -50%) scale(1.5);
+    background-color: hsl(0, 0%, 100%); /* Keep white for consistent visibility */
+    border-radius: 8px;
+  }
+
+  /* Hide default cursor on buttons only */
+  button, .btn-minimal, .btn-outline-minimal {
+    cursor: none;
+  }
+  
+  /* Reset cursor for other interactive elements */
+  a, [role="button"] {
+    cursor: auto;
   }
 }

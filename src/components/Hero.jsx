@@ -3,8 +3,15 @@ import { ArrowDown, Download, Mail } from "lucide-react";
 import profileImage from "@/assets/avipeeps.png";
 
 export function Hero() {
+  const scrollToContact = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="min-h-screen flex items-center justify-center section-padding">
+    <section className="min-h-screen flex items-center justify-center section-padding" id="home">
       <div className="container-wide px-4 mx-auto">
         <div className="split-container">
           {/* Left side - Text content */}
@@ -27,11 +34,17 @@ export function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <button className="btn-minimal">
+              <button 
+                className="btn-minimal"
+                onClick={scrollToContact}
+              >
                 <Mail className="mr-2 h-5 w-5" />
                 Get In Touch
               </button>
-              <button className="btn-outline-minimal">
+              <button 
+                className="btn-outline-minimal"
+                onClick={() => { window.open('/Avi_Sharma_Resume.pdf', '_blank'); }}
+                >
                 <Download className="mr-2 h-5 w-5" />
                 Download Resume
               </button>
