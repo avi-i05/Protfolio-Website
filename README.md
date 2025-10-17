@@ -84,9 +84,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📬 Contact
 
-- **Email**: your.email@example.com
-- **LinkedIn**: [Your LinkedIn Profile](https://linkedin.com/in/your-profile)
-- **GitHub**: [@your-username](https://github.com/your-username)
+- **Email**: avisharmaaa373@gmail.com
+- **LinkedIn**: [Avi Sharma](https://linkedin.com/in/avi-sharma-4189b1278)
+- **GitHub**: [@avi-i05](https://github.com/avi-i05)
 
 ---
 
