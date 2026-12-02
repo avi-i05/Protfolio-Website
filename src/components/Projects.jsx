@@ -23,7 +23,7 @@ const projects = [
      video:"https://res.cloudinary.com/daspunqvs/video/upload/v1759671782/Screen_Recording_2025-10-05_191203_m4plbk.mp4" ,
      tech: ["React", "Node.js", "MongoDB", "TypeScript", "Razorpay"],
      github: null,
-     demo: "https://anighar.in",
+     demo: "https://ani-client-khaki.vercel.app/",
     poster: "https://res.cloudinary.com/daspunqvs/video/upload/v1759671782/Screen_Recording_2025-10-05_191203_m4plbk.mp4",
   },
   {
@@ -67,8 +67,8 @@ const projects = [
     video:
       "https://res.cloudinary.com/daspunqvs/video/upload/v1759674221/Screen_Recording_2025-10-05_195303_xznitf.mp4",
     tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    github: null,
-    demo: null,
+    github: 'https://github.com/avi-i05/Readme-G',
+    demo: 'https://readme-g.vercel.app/#landing',
     poster:
       "https://res.cloudinary.com/daspunqvs/video/upload/so_1/v1759674221/Screen_Recording_2025-10-05_195303_xznitf.jpg",
   },
