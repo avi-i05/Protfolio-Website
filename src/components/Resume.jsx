@@ -1,136 +1,150 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Download, Award, FileText, Star } from "lucide-react";
+import {
+  Award,
+  BadgeCheck,
+  Code2,
+  GitPullRequest,
+  GraduationCap,
+  Trophy,
+} from "lucide-react";
 
-const highlights = [
-  "Developed 20+ Web applications",
-  "Led development teams of up to 6 developers",
-  "Build Real world Live applications",
-  "Expert in modern JavaScript frameworks",
-  "Solved 250+ Programming problems on different platforms"
-];
-
-const achievements = [
+const contributions = [
   {
-    title: "Performer Award",
-    organization: "Zidio Development",
-    year: "2025",
-    description: "Recognized for exceptional performance and leadership"
+    title: "Theme-aware Bootstrap Dialogs",
+    pullRequest: "PR #43432",
+    url: "https://github.com/twbs/bootstrap/pull/43432",
+    status: "Open",
   },
   {
-    title: "Full Stack Development Course",
-    organization: "Acmegrade",
-    year: "2025",
-    description: "Completed Full Stack Development Course"
+    title: "Screen-time Warning Timer",
+    pullRequest: "PR #8596",
+    url: "https://github.com/fork-commit-merge/fork-commit-merge/pull/8596",
+    status: "Merged",
   },
   {
-    title: "College Hackathon",
-    organization: "Invertis University",
-    year: "2024",
-    description: "Participated in college hackathon as a top performer"
+    title: "add accessible heading to gameplay screen",
+    pullRequest: "PR #249",
+    url: "https://github.com/hannahro15/Musical-Match-Saga/pull/249",
+    status: "Merged",
   }
 ];
 
+const credentials = [
+  {
+    title: "Web Apps with Firebase",
+    detail: "Google for Developers · Badge",
+    icon: BadgeCheck,
+  },
+  {
+    title: "Frontend Developer · SQL · JavaScript",
+    detail: "HackerRank certificates",
+    icon: Code2,
+  },
+  {
+    title: "College Hackathon ",
+    detail: "Invertis University · 2024",
+    icon: Trophy,
+  },
+];
+
+function Status({ children, variant = "" }) {
+  return (
+    <span className={`achievement-status ${variant ? `achievement-status--${variant}` : ""}`}>
+      {children}
+    </span>
+  );
+}
+
 export function Resume() {
   return (
-    <section id="resume" className="section-padding">
+    <section id="resume" className="section-padding achievement-section" aria-labelledby="achievement-heading">
       <div className="container-wide mx-auto px-4">
-        <div className="text-center mb-16 animate-fade-up-minimal">
-          <h2 className="heading-lg mb-6">Resume & Achievements</h2>
-          <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            Download my complete resume or explore my key achievements and recognition.
+        <header className="achievement-header">
+          <div>
+            <p className="achievement-header__eyebrow">Recognition &amp; growth</p>
+            <h2 id="achievement-heading" className="heading-lg achievement-header__title">Achievements &amp; Rewards</h2>
+          </div>
+          <p className="achievement-header__copy">
+            Recognition, certifications, and open-source contributions.
           </p>
-        </div>
+        </header>
 
-        <div className="split-container">
-          {/* Left side - Resume download and highlights */}
-          <div className="space-y-8 animate-slide-in-left">
-            <Card className="card-elevated text-center">
-              <CardHeader>
-                <div className="mx-auto w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-4">
-                  <FileText className="h-8 w-8 text-primary" />
-                </div>
-                <CardTitle className="heading-md">Download Resume</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <p className="text-text-secondary">
-                  Get the complete overview of my experience, skills, and education.
-                </p>
-                <Button 
-                className="btn-minimal w-full"
-                onClick={() => window.open('/Avi_Sharma_Resume.pdf', '_blank')}>
-                  <Download className="mr-2 h-4 w-4" />
-                  Download PDF
-                </Button>
-              </CardContent>
-            </Card>
+        <div className="achievement-layout">
+          <article className="achievement-feature">
+            <div className="achievement-feature__top">
+              <span className="achievement-feature__icon">
+                <Award size={23} aria-hidden="true" />
+              </span>
+              <Status variant="recognition">2025 · Recognition</Status>
+            </div>
+            <div className="achievement-feature__body">
+              <p className="achievement-feature__eyebrow">Featured achievement</p>
+              <h3 className="font-jakarta">Performer &amp; Leadership Award</h3>
+              <p className="achievement-feature__organization">Zidio Development</p>
+              <p className="achievement-feature__description">
+                Recognized for exceptional performance and leadership during the internship.
+              </p>
+            </div>
+            <Award className="achievement-feature__watermark" size={190} aria-hidden="true" />
+          </article>
 
-            <Card className="card-minimal">
-              <CardHeader>
-                <CardTitle className="text-text-primary font-jakarta flex items-center gap-2">
-                  <Star className="h-5 w-5 text-primary" />
-                  Key Highlights
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-4">
-                  {highlights.map((highlight, index) => (
-                    <li key={index} className="flex items-start gap-3 text-text-secondary">
-                      <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Right side - Achievements */}
-          <div className="animate-slide-in-right">
-            <Card className="card-elevated">
-              <CardHeader>
-                <CardTitle className="text-text-primary font-jakarta flex items-center gap-2">
-                  <Award className="h-5 w-5 text-primary" />
-                  Awards & Recognition
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-8">
-                {achievements.map((achievement, index) => (
-                  <div 
-                    key={index} 
-                    className="border-l-2 border-primary/30 pl-6 relative"
-                    style={{ 
-                      animationDelay: `${index * 200}ms`,
-                      animation: 'fade-up-minimal 0.6s ease-out forwards'
-                    }}
-                  >
-                    <div className="absolute -left-2 top-0 w-3 h-3 bg-primary rounded-full" />
-                    <div className="space-y-2">
-                      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                        <h4 className="text-text-primary font-semibold text-lg">
-                          {achievement.title}
-                        </h4>
-                        <span
-                      key={achievement}
-                      className="px-3 py-1 bg-muted text-text-secondary text-sm rounded-full"
-                    >
-                                {achievement.year}
-                              </span>
-                      </div>
-                      <p className="text-primary font-medium">
-                        {achievement.organization}
-                      </p>
-                      <p className="text-text-secondary">
-                        {achievement.description}
-                      </p>
-                    </div>
+          <article className="achievement-contributions" aria-labelledby="contributions-heading">
+            <header className="achievement-contributions__header">
+              <span className="achievement-contributions__icon">
+                <GitPullRequest size={20} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 id="contributions-heading" className="font-jakarta">Open-Source Contributions</h3>
+                <p>Bootstrap dialog styling and a screen-time warning timer.</p>
+              </div>
+            </header>
+            <div className="achievement-contributions__list">
+              {contributions.map((contribution, index) => (
+                <div key={contribution.pullRequest} className="achievement-contribution">
+                  <span className="achievement-contribution__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="achievement-contribution__copy">
+                    <p>{contribution.title}</p>
+                    <span><a href={contribution.url} target="_blank" rel="noopener noreferrer">{contribution.pullRequest}</a></span>
                   </div>
-                ))}
-              </CardContent>
-            </Card>
-          </div>
+                  <Status variant={contribution.status.toLowerCase()}>{contribution.status}</Status>
+                </div>
+              ))}
+            </div>
+          </article>
         </div>
+
+        <section className="achievement-credentials" aria-labelledby="credentials-heading">
+          <header className="achievement-credentials__header">
+            <div>
+              <p className="achievement-header__eyebrow">Learning &amp; milestones</p>
+              <h3 id="credentials-heading" className="font-jakarta">Certifications &amp; milestones</h3>
+            </div>
+            <span className="achievement-credentials__count">
+              {String(credentials.length).padStart(2, "0")} entries
+            </span>
+          </header>
+          <div className="credential-grid">
+            {credentials.map((credential, index) => {
+              const Icon = credential.icon;
+
+              return (
+                <article key={credential.title} className="credential-item">
+                  <span className="credential-item__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="credential-item__icon">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <div className="credential-item__copy">
+                    <h4>{credential.title}</h4>
+                    <p>{credential.detail}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </section>
   );

@@ -9,7 +9,6 @@ A modern, responsive portfolio website built with React, Vite, and Tailwind CSS.
 - **Modern UI/UX** - Clean, responsive design with smooth animations and transitions
 - **Dark/Light Mode** - Toggle between light and dark themes
 - **Interactive Components** - Built with Radix UI for accessible, customizable components
-- **3D Elements** - Enhanced with Three.js and React Three Fiber
 - **Contact Form** - Integrated with EmailJS for easy communication
 - **Responsive Design** - Works on all device sizes
 
@@ -20,22 +19,21 @@ A modern, responsive portfolio website built with React, Vite, and Tailwind CSS.
 - 🎨 [Tailwind CSS](https://tailwindcss.com/) - A utility-first CSS framework
 - 🎭 [Radix UI](https://www.radix-ui.com/) - Unstyled, accessible components
 - ✨ [Framer Motion](https://www.framer.com/motion/) - Animation library for React
-- 🌐 [React Three Fiber](https://docs.pmnd.rs/react-three-fiber/getting-started/introduction) - React renderer for Three.js
 - 📧 [EmailJS](https://www.emailjs.com/) - For handling contact form submissions
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js (v14 or later)
+- Node.js (v18 or later)
 - npm or yarn
 
 ### Installation
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/your-username/portfolio.git
-   cd portfolio
+   git clone https://github.com/avi-i05/Protfolio-Website.git
+   cd Protfolio-Website
    ```
 
 2. Install dependencies

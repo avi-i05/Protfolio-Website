@@ -4,33 +4,27 @@ import { useIsMobile } from '../hooks/use-mobile';
 export default function CustomCursor() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isLinkHovered, setIsLinkHovered] = useState(false);
+  const [isOverSkills, setIsOverSkills] = useState(false);
   const isMobile = useIsMobile();
 
   useEffect(() => {
     if (isMobile) return;
 
-    const updatePosition = (e) => {
+    const updateCursor = (e) => {
       setPosition({ x: e.clientX, y: e.clientY });
+      const target = e.target instanceof Element ? e.target : null;
+      setIsOverSkills(Boolean(target?.closest("#skills")));
+      setIsLinkHovered(Boolean(target?.closest('a, button, .btn-minimal, .btn-outline-minimal, [role="button"]')));
     };
 
-    const handleLinkHover = (e) => {
-      if (e.target.matches('a, button, .btn-minimal, .btn-outline-minimal, [role="button"]')) {
-        setIsLinkHovered(true);
-      } else {
-        setIsLinkHovered(false);
-      }
-    };
-
-    document.addEventListener('mousemove', updatePosition);
-    document.addEventListener('mouseover', handleLinkHover);
+    document.addEventListener('mousemove', updateCursor);
 
     return () => {
-      document.removeEventListener('mousemove', updatePosition);
-      document.removeEventListener('mouseover', handleLinkHover);
+      document.removeEventListener('mousemove', updateCursor);
     };
   }, [isMobile]);
 
-  if (isMobile) return null;
+  if (isMobile || isOverSkills) return null;
 
   return (
     <div 

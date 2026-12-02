@@ -1,196 +1,464 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Github,
+  Play,
+} from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import { flushSync } from "react-dom";
+import anigharScreenshot from "@/assets/anighar.png";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+
 const projects = [
   {
     title: "AniGhar",
-    description: "Full-stack e-commerce solution with payment integration, inventory management, and analytics dashboard.",
-    video: "https://res.cloudinary.com/daspunqvs/video/upload/v1759671782/Screen_Recording_2025-10-05_191203_m4plbk.mp4",
-    tech: ["React", "Node.js", "MongoDB", "TypeScript", "Razorpay"],
-    github: "#",
-    demo: "https://anighar.in"
+    description:
+      "A full-stack e-commerce platform with payment integration, inventory management, and an analytics dashboard.",
+     video:"https://res.cloudinary.com/daspunqvs/video/upload/v1759671782/Screen_Recording_2025-10-05_191203_m4plbk.mp4" ,
+     tech: ["React", "Node.js", "MongoDB", "TypeScript", "Razorpay"],
+     github: null,
+     demo: "https://anighar.in",
+    poster: "https://res.cloudinary.com/daspunqvs/video/upload/v1759671782/Screen_Recording_2025-10-05_191203_m4plbk.mp4",
   },
   {
     title: "Excel Analytics Platform",
-    description: "Excel Analytics Platform with data visualization, reporting capabilities and AI insights.",
-    video: "https://res.cloudinary.com/daspunqvs/video/upload/v1759672424/Screen_Recording_2025-10-05_192320_pcglqb.mp4",
+    description:
+      "An Excel analytics platform with data visualizations, reporting, and AI insights.",
+    video:
+      "https://res.cloudinary.com/daspunqvs/video/upload/v1759672424/Screen_Recording_2025-10-05_192320_pcglqb.mp4",
     tech: ["React", "Express.js", "MongoDB", "Node.js", "Chart.js"],
     github: "https://github.com/avi-i05/EAP",
-    demo: "https://eap-frontend-neon.vercel.app/"
+    demo: "https://eap-frontend-neon.vercel.app/",
+    poster:
+      "https://res.cloudinary.com/daspunqvs/video/upload/so_1/v1759672424/Screen_Recording_2025-10-05_192320_pcglqb.jpg",
   },
   {
     title: "Heart Disease Prediction",
-    description: "Heart Disease Prediction website using Machine Learning.",
-    video: "https://res.cloudinary.com/daspunqvs/video/upload/v1759673409/Recording_2025-10-05_193947_iwkoku.mp4",
+    description: "A website for heart disease prediction using machine learning.",
+    video:
+      "https://res.cloudinary.com/daspunqvs/video/upload/v1759673409/Recording_2025-10-05_193947_iwkoku.mp4",
     tech: ["Flask", "MongoDB", "Node.js", "Express.js", "React"],
     github: "https://github.com/avi-i05/Heart",
-    demo: "https://myapp-client.onrender.com"
+    demo: "https://myapp-client.onrender.com",
+    poster:
+      "https://res.cloudinary.com/daspunqvs/video/upload/so_1/v1759673409/Recording_2025-10-05_193947_iwkoku.jpg",
   },
   {
     title: "Blogging Platform",
-    description: "Blogging Platform with user authentication, post creation, and real-time chat features.",
-    video: "https://res.cloudinary.com/daspunqvs/video/upload/v1759673043/Recording_2025-10-05_193118_lgvsok.mp4",
+    description:
+      "A blogging platform with user authentication, post creation, and real-time chat.",
+    video:
+      "https://res.cloudinary.com/daspunqvs/video/upload/v1759673043/Recording_2025-10-05_193118_lgvsok.mp4",
     tech: ["React", "Node.js", "MongoDB", "Express.js", "Multer", "Socket.io"],
     github: "https://github.com/avi-i05/Blog",
-    demo: "#"
+    demo: null,
+    poster:
+      "https://res.cloudinary.com/daspunqvs/video/upload/so_1/v1759673043/Recording_2025-10-05_193118_lgvsok.jpg",
   },
   {
-    title: "Readme Generator",
-    description: "Readme Generator Fully Frontend Based application.",
-    video: "https://res.cloudinary.com/daspunqvs/video/upload/v1759674221/Screen_Recording_2025-10-05_195303_xznitf.mp4",
+    title: "README Generator",
+    description: "A frontend-only application for generating README files.",
+    video:
+      "https://res.cloudinary.com/daspunqvs/video/upload/v1759674221/Screen_Recording_2025-10-05_195303_xznitf.mp4",
     tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    github: "#",
-    demo: "#"
-  }
+    github: null,
+    demo: null,
+    poster:
+      "https://res.cloudinary.com/daspunqvs/video/upload/so_1/v1759674221/Screen_Recording_2025-10-05_195303_xznitf.jpg",
+  },
 ];
 
-const ProjectCard = ({ project, index }) => {
-  const [isHovered, setIsHovered] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+function ProjectMedia({ project }) {
+  const mediaRef = useRef(null);
+  const videoRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const [isInView, setIsInView] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [playbackRequested, setPlaybackRequested] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [playbackBlocked, setPlaybackBlocked] = useState(false);
+  const [manualPlayRequested, setManualPlayRequested] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+    if (!project.video || !mediaRef.current) return undefined;
+
+    if (!("IntersectionObserver" in window)) {
+      setIsInView(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.15 },
+    );
+    observer.observe(mediaRef.current);
+
+    return () => observer.disconnect();
+  }, [project.video]);
+
+  useEffect(() => {
+    if (isInView && !reduceMotion) {
+      setShouldLoad(true);
+      setPlaybackRequested(true);
+    } else if (!isInView || (reduceMotion && !manualPlayRequested)) {
+      setPlaybackRequested(false);
+      if (!isInView) setManualPlayRequested(false);
+    }
+  }, [isInView, manualPlayRequested, reduceMotion]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !shouldLoad) return;
+
+    if (
+      !isInView ||
+      hasError ||
+      !playbackRequested ||
+      (reduceMotion && !manualPlayRequested)
+    ) {
+      video.pause();
+      return;
+    }
+
+    if (manualPlayRequested) return;
+
+    video.muted = true;
+    const playback = video.play();
+    playback?.then(
+      () => setPlaybackBlocked(false),
+      () => {
+        if (isInView) {
+          setPlaybackBlocked(true);
+          setIsPlaying(false);
+          setPlaybackRequested(false);
+        }
+      },
+    );
+  }, [
+    hasError,
+    isInView,
+    manualPlayRequested,
+    playbackRequested,
+    reduceMotion,
+    shouldLoad,
+  ]);
+
+  const handlePlay = () => {
+    const video = videoRef.current;
+    const retryLoad = hasError;
+    flushSync(() => {
+      setHasError(false);
+      setPlaybackBlocked(false);
+      setShouldLoad(true);
+      setManualPlayRequested(true);
+      setPlaybackRequested(true);
+    });
+
+    if (!video) return;
+
+    video.muted = true;
+    if (retryLoad) video.load();
+    const playback = video.play();
+    playback?.then(
+      () => setPlaybackBlocked(false),
+      () => {
+        setPlaybackBlocked(true);
+        setIsPlaying(false);
+        setPlaybackRequested(false);
+      },
+    );
+  };
 
   return (
-    <motion.div
-      className="relative h-[400px] rounded-2xl overflow-hidden group bg-card shadow-lg hover:shadow-xl transition-shadow duration-300"
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      onMouseEnter={() => !isMobile && setIsHovered(true)}
-      onMouseLeave={() => !isMobile && setIsHovered(false)}
-      onClick={() => isMobile && setIsHovered(!isHovered)}
+    <div
+      ref={project.video ? mediaRef : undefined}
+      className="relative aspect-video overflow-hidden border-b border-border/40 bg-surface lg:col-span-3 lg:aspect-auto lg:min-h-[31rem] lg:border-b-0 lg:border-r"
     >
-      {/* Background Video */}
-      <div className="absolute inset-0 w-full h-full">
-        <video
-          src={project.video}
-          className="w-full h-full object-cover"
-          autoPlay
-          loop
-          muted
+      {project.image ? (
+        <img
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/70 to-transparent" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 h-full flex flex-col justify-end p-6 ">
-        <div className="bg-gradient-to-t from-black/80 to-transparent -mx-6 -mb-6 px-6 pb-6 pt-16 -mt-16">
-          <div className="space-y-4">
-            <motion.h3 
-              className="text-2xl font-bold text-text-primary mb-8"
-              initial={{ y: 0 }}
-              animate={{ y: isHovered ? -100 : 0 }}
+      ) : (
+        <video
+          ref={videoRef}
+          src={shouldLoad ? project.video : undefined}
+          poster={shouldLoad ? project.poster : undefined}
+          aria-label={`${project.title} preview`}
+          className="absolute inset-0 h-full w-full object-cover"
+          muted
+          playsInline
+          loop
+          preload="none"
+          onPlay={() => {
+            setIsPlaying(true);
+            setPlaybackBlocked(false);
+          }}
+          onPause={() => {
+            setIsPlaying(false);
+            setPlaybackRequested(false);
+          }}
+          onError={() => {
+            setHasError(true);
+            setPlaybackBlocked(true);
+            setIsPlaying(false);
+            setPlaybackRequested(false);
+          }}
+        />
+      )}
+      {!project.image && !isPlaying && !playbackRequested && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+          {posterFailed ? (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-surface to-card px-6 text-center font-jakarta text-lg font-semibold text-text-secondary"
             >
               {project.title}
-            </motion.h3>
-            
-            <AnimatePresence>
-              {isHovered || isMobile ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  className="space-y-4"
-                >
-                  <p className="text-sm text-text-secondary">{project.description}</p>
-                  
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-1 bg-white/10 text-xs rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex gap-3 pt-2">
-                    {project.github !== "#" && (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          window.open(project.github, "_blank");
-                        }}
-                        className="btn-outline-minimal flex-1 flex items-center justify-center gap-2 px-4 py-2"
-                      >
-                        <Github className="h-4 w-4" />
-                        <span>Code</span>
-                      </button>
-                    )}
-                    {project.demo !== "#" && (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          window.open(project.demo, "_blank");
-                        }}
-                        className="btn-minimal flex-1 flex items-center justify-center gap-2 px-4 py-2"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        <span>Live Demo</span>
-                      </button>
-                    )}
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.div
-                  initial={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="absolute bottom-6 left-6 right-6 mt-5"
-                >
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.slice(0, 3).map((tech) => (
-                      <span key={tech} className="px-2 py-1 bg-white/10 text-xs rounded-full">
-                        {tech}
-                      </span>
-                    ))}
-                    {project.tech.length > 3 && (
-                      <span className="px-2 py-1 bg-white/10 text-xs rounded-full">
-                        +{project.tech.length - 3}
-                      </span>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            </div>
+          ) : (
+            <img
+              src={project.poster}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
+              onError={() => setPosterFailed(true)}
+            />
+          )}
+          <div className="absolute inset-0 bg-black/20" aria-hidden="true" />
+          <div className="relative z-10 flex flex-col items-center gap-3 px-4 text-center">
+            <button
+              type="button"
+              aria-label={`Play ${project.title} preview`}
+              onClick={handlePlay}
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-background/90 px-4 py-2.5 text-sm font-semibold text-text-primary shadow-lg backdrop-blur transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+            >
+              <Play aria-hidden="true" className="h-4 w-4 fill-current" />
+              Play preview
+            </button>
+            {(hasError || playbackBlocked) && (
+              <p className="rounded-full bg-black/60 px-3 py-1 text-xs text-white">
+                {hasError
+                  ? "Preview unavailable — tap to try again"
+                  : "Playback blocked — tap to try again"}
+              </p>
+            )}
           </div>
         </div>
-      </div>
-    </motion.div>
+      )}
+    </div>
   );
-};
+}
 
-export function Projects() {
+function ProjectActions({ project }) {
   return (
-    <section id="projects" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+    <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border/50 pt-4">
+      {project.github && (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-outline-minimal flex items-center justify-center gap-2 px-4 py-2 text-sm"
         >
-          <h2 className="heading-lg text-text-primary mb-4">Featured Projects</h2>
-          <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            Here are some of the projects I've worked on recently. Each one represents
-            a unique challenge and solution.
-          </p>
-        </motion.div>
+          <Github aria-hidden="true" className="h-4 w-4" />
+          Source Code
+        </a>
+      )}
+      {project.demo && (
+        <a
+          href={project.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-minimal flex items-center justify-center gap-2 px-4 py-2 text-sm"
+        >
+          <ExternalLink aria-hidden="true" className="h-4 w-4" />
+          Live Demo
+        </a>
+      )}
+      {!project.github && !project.demo && (
+        <span className="text-sm text-text-tertiary">
+          No public links listed
+        </span>
+      )}
+    </div>
+  );
+}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
+function ProjectCard({ project, index }) {
+  const featured = index === 0;
+
+  return (
+    <article
+      className={`group grid grid-cols-1 overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:grid-cols-5 ${
+        featured ? "ring-1 ring-primary/15 shadow-lg shadow-black/10" : ""
+      }`}
+    >
+      <ProjectMedia project={project} />
+
+      <div
+        className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-2 lg:p-10"
+      >
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <span className="font-mono text-xs font-semibold tracking-widest text-primary">
+            {String(index + 1).padStart(2, "0")} /{" "}
+            {String(projects.length).padStart(2, "0")}
+          </span>
+          {featured && (
+            <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
+              Featured project
+            </span>
+          )}
+        </div>
+        <h3
+          className={`mb-3 font-jakarta font-semibold text-text-primary ${
+            featured ? "text-2xl sm:text-3xl" : "text-2xl"
+          }`}
+        >
+          {project.title}
+        </h3>
+        <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
+          {project.description}
+        </p>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {project.tech.map((technology) => (
+            <span
+              key={technology}
+              className="rounded-full bg-primary/10 px-3 py-1 text-xs text-text-secondary"
+            >
+              {technology}
+            </span>
           ))}
         </div>
+
+        <ProjectActions project={project} />
+      </div>
+    </article>
+  );
+}
+
+export function Projects() {
+  const [carouselApi, setCarouselApi] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!carouselApi) return undefined;
+
+    const updateActiveIndex = () =>
+      setActiveIndex(carouselApi.selectedScrollSnap());
+    updateActiveIndex();
+    carouselApi.on("select", updateActiveIndex);
+    carouselApi.on("reInit", updateActiveIndex);
+
+    return () => {
+      carouselApi.off("select", updateActiveIndex);
+      carouselApi.off("reInit", updateActiveIndex);
+    };
+  }, [carouselApi]);
+
+  return (
+    <section id="projects" className="bg-background py-20">
+      <div className="container mx-auto px-4">
+        <div className="mb-12 text-center sm:mb-16">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Selected work
+          </p>
+          <h2 className="heading-lg mb-4 text-text-primary">Project Showcase</h2>
+          <p className="mx-auto max-w-2xl text-lg text-text-secondary">
+            Swipe through a selection of projects I&apos;ve worked on.
+          </p>
+        </div>
+
+        <Carousel
+          setApi={setCarouselApi}
+          opts={{
+            align: "start",
+            loop: false,
+            duration: reduceMotion ? 0 : 25,
+          }}
+          aria-label="Project showcase"
+        >
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <p
+              aria-live="polite"
+              aria-atomic="true"
+              className="font-mono text-xs font-semibold tracking-widest text-text-secondary"
+            >
+              PROJECT {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              {String(projects.length).padStart(2, "0")}
+            </p>
+            <div className="flex gap-2" role="group" aria-label="Project navigation">
+              <button
+                type="button"
+                aria-label="Previous project"
+                disabled={activeIndex === 0}
+                onClick={() => carouselApi?.scrollPrev(reduceMotion)}
+                className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card text-text-primary transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
+              >
+                <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next project"
+                disabled={activeIndex === projects.length - 1}
+                onClick={() => carouselApi?.scrollNext(reduceMotion)}
+                className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card text-text-primary transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
+              >
+                <ChevronRight aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+
+          <CarouselContent className="ml-0">
+            {projects.map((project, index) => (
+              <CarouselItem
+                key={project.title}
+                className="pl-0"
+                aria-label={`${project.title} project`}
+              >
+                <ProjectCard project={project} index={index} />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <div
+              className="flex items-center gap-2"
+              role="group"
+              aria-label="Choose a project"
+            >
+              {projects.map((project, index) => (
+                <button
+                  key={project.title}
+                  type="button"
+                  aria-label={`Show ${project.title}`}
+                  aria-current={activeIndex === index ? "true" : undefined}
+                  onClick={() => carouselApi?.scrollTo(index, reduceMotion)}
+                  className={`h-2 rounded-full transition-all motion-reduce:transition-none ${
+                    activeIndex === index
+                      ? "w-8 bg-primary"
+                      : "w-2 bg-border hover:bg-primary/60"
+                  }`}
+                />
+              ))}
+            </div>
+            <p className="text-xs text-text-tertiary">
+              Swipe or drag to explore
+            </p>
+          </div>
+        </Carousel>
       </div>
     </section>
   );

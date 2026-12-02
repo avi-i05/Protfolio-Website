@@ -29,7 +29,9 @@ export function ThemeToggle() {
       variant="outline"
       size="icon"
       onClick={toggleTheme}
-      className="fixed top-6 right-6 z-50 bg-card/80 backdrop-blur-sm border-border/50 hover:bg-card hover-scale-minimal rounded-full"
+      className="site-theme-toggle"
+      aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+      title={`Switch to ${isDark ? "light" : "dark"} theme`}
     >
       {isDark ? (
         <Sun className="h-4 w-4" />
